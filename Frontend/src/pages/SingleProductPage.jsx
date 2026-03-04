@@ -10,7 +10,7 @@ function SingleProducts(){
 
     useEffect(() => {
         api
-            .get(`/products/${product_id}`) // Adjust the endpoint as needed
+            .get(`/products/${product_id}`)
             .then((response) => {
                 setProduct(response.data);
                 setLoading(false);
@@ -31,14 +31,15 @@ function SingleProducts(){
 
     return (
         <>
-            <div className="single-product">
-            <h1>{product.productName}</h1>
-            <img src={`/Images/${product.image}`} alt={product.productName} />
-            <p>{`£${product.price}`}</p>
+            <div className="single-product grid grid-cols-5 grid-rows-5 gap-4 w-[60vw] h-[60vh] m-6">
+                <img src={`/Images/${product.image}`} alt={product.productName} className="col-span-2 row-span-2 w-full h-fit rounded-2xl"/>
+                <h1 class="col-span-1 col-start-4 row-start-2 font-bold text-5xl">{product.productName}</h1>
+                <p class="col-span-1 col-start-4 row-start-3 text-3xl">{`£${product.price}`}</p>
+                <div className="button col-start-5 row-start-3 bg-amber-200 w-fit h-fit p-3 rounded-4xl hover:-translate-y-1.5 hover:shadow-blue-900/50 hover:shadow-lg">
+                    <button className="add-to-cart">Add to Cart</button>
+                </div>
             </div>
-            <div className="button">
-                <button className="add-to-cart">Add to Cart</button>
-            </div>
+            
             
         </>
         

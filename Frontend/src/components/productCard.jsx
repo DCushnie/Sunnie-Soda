@@ -67,7 +67,12 @@ const navigate = useNavigate();
           />
 
           <div className="absolute bg-linear-to-b from-stone-950/10 to-stone-950/80 opacity-0 hover:opacity-100 top-0 left-0 right-0 bottom-0 h-full flex flex-col justify-end transition-opacity duration-300">
-            <button className="absolute top-[1.5rem] right-[1.5rem] text-slate-50 p-0.5 bg-amber-200/50 size-[40px] rounded-4xl hover:bg-amber-200/80 hover:text-pink-400 active:text-red-600" onClick={likeProduct}>
+            <button className="absolute top-[1.5rem] right-[1.5rem] text-slate-50 p-0.5 bg-amber-200/50 size-[40px] rounded-4xl hover:bg-amber-200/80 hover:text-pink-400 active:text-red-600" onClick={(e) => {
+              e.stopPropagation();
+              e.preventDefault();
+              likeProduct();
+            }}
+            >
               ♥
             </button>
           </div>
