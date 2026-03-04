@@ -15,17 +15,31 @@ require('dotenv').config();
 const app = express();
 const port = process.env.PORT;
 
+// Debug: Log CORS env variables
+console.log('CORS_ORIGIN:', process.env.CORS_ORIGIN);
+console.log('CORS_FRONTEND_URL:', process.env.CORS_FRONTEND_URL);
+console.log('PORT:', process.env.PORT);
+
 app.use(cookieParser());
 
 app.use(express.json());
 
+const allowedOrigins = [
+  process.env.CORS_FRONTEND_URL
+];
 
 app.use(
   cors({
-    origin: [process.env.CORS_FRONTEND_URL, process.env.CORS_ORIGIN], // Allow specific origin
-    methods: ["GET","POST"],
-    credentials: true, // Allow cookies to be sent with requests
-    allowedHeaders: ["Content-Type", "Authorization", "x-api-key"],
+    origin: function (origin, callback) {
+      if (!origin) return callback(null, true); // allow non-browser tools
+
+      if (allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
+    credentials: true
   })
 );
 
