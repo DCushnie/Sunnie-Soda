@@ -3,6 +3,7 @@ import { useFrame } from "@react-three/fiber";
 import gsap from "gsap";
 import * as THREE from "three";
 import { SodaCan } from "../components/sodaCan.js";
+import { Group } from "three/examples/jsm/libs/tween.module.js";
 
 
 
@@ -47,14 +48,20 @@ export const AnimatedCan = forwardRef<
             
         }, [position, dropDelay]);
 
+        // console.log("this is animated can", canref)
+
         return (
-            <SodaCan
+            <group>
+                <SodaCan
                 ref={canref}
                 flavour={flavour}
                 position={[position[0], position[1], position[2]]}
                 rotation={rotation}
                 scale={scale}
-            />
+                />
+                
+            </group>
+            
         );
     });
 

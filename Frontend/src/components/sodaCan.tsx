@@ -3,6 +3,7 @@
 import { useFrame } from "@react-three/fiber";
 import { Environment, Merged, useGLTF, useTexture } from "@react-three/drei";
 import React, { forwardRef, useMemo, useRef } from "react";
+import { useEffect, useState } from "react";
 import * as THREE from "three";
 
 const metalMaterial = new THREE.MeshPhysicalMaterial({
@@ -158,11 +159,20 @@ export const SodaCan = forwardRef<THREE.Group, SodaCanProps>(
 
     uv.needsUpdate = true;
 
+    //make smy cans wait until the html is fully loaded before rendering cans
+
+    const [visible, setVisible] = useState(false);
+
+    useEffect(() => {
+    const timeout = setTimeout(() => setVisible(true), 50);
+    return () => clearTimeout(timeout);
+    }, [])
+
 
     
 
         return (
-            <group ref={ref} scale={scale} rotation={rotation} {...props}>
+            <group ref={ref} visible={visible} scale={scale} rotation={rotation} {...props}>
     
  
                 {/*closing the top of the can */}
